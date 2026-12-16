@@ -101,6 +101,9 @@
       border: 2px solid var(--black);
     }
     .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-unmute { margin-top: 1.25rem; }
+    .video-unmute:hover,
+    .video-unmute:focus-visible { box-shadow: 4px 4px 0 var(--cyan); }
 
     /* ---------- Temáticas ---------- */
     .topics { background: var(--black); color: var(--white); }
@@ -171,14 +174,14 @@
         <h1 class="glitch">Lo último en tecnología,<br>en un solo lugar</h1>
         <p class="lead">IA, Big Data, nueva movilidad y gadgets. Las novedades que importan, analizadas cada semana.</p>
         <div class="video">
-          <!-- Sustituir VIDEO_ID por el identificador del vídeo de YouTube (enlace oculto).
-               autoplay=1 solo funciona con mute=1 por la política de los navegadores. -->
           <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&rel=0&playsinline=1"
+            src="https://www.youtube.com/embed/lnDlYF0L6jY?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1"
+            id="spot"
             title="Spot de lanzamiento de TechBite"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen></iframe>
         </div>
+        <button id="unmute" class="btn video-unmute" type="button">Activar sonido</button>
       </div>
     </section>
 
@@ -242,6 +245,13 @@
         msg.textContent = 'Introduce un correo electrónico válido.';
       }
     });
+  </script>
+  <script>
+    document.getElementById('unmute').addEventListener('click', () => {
+      const f = document.getElementById('spot').contentWindow;
+      f.postMessage(JSON.stringify({event:'command', func:'unMute', args:[]}), '*');
+      f.postMessage(JSON.stringify({event:'command', func: 'playVideo', args:[]}), '*');
+    })
   </script>
 </body>
 </html>
